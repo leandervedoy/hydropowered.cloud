@@ -23,6 +23,17 @@ npx serve .
 3. Bruk prosjektroten som rotmappe og la byggkommandoen stå tom.
 4. Distribuer. Hver push til hovedgrenen publiserer produksjonsversjonen.
 
+## Kjør som container
+
+For en egen server, for eksempel Gigahost, følger prosjektet også med en liten Nginx-container:
+
+```bash
+docker build -t vedoy-server-manager .
+docker run -d --name vedoy-server-manager --restart unless-stopped -p 8080:80 vedoy-server-manager
+```
+
+Sett en HTTPS-reverse-proxy foran port `8080` og pek domenets DNS-post mot serverens offentlige IP-adresse.
+
 ## Status
 
 Dette er en UI-prototype med lokale demo-data. Den inneholder ikke kundekontoer, betalingsflyt, database, SSH-tilkobling eller faktisk VPS-provisjonering ennå.
