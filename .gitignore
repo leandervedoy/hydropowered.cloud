@@ -1,0 +1,9 @@
+# Local environment and Vercel metadata
+.env
+.env.*
+.vercel/
+
+# Dependencies and generated files
+node_modules/
+dist/
+.DS_Store
