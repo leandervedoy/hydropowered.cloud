@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedøy Server Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">V</span><span>Vedøy<span class="muted">Growth</span></span></a>
+    <div class="workspace-switcher"><span class="workspace-dot"></span><span>Vedøy Studio AS</span><span class="chevron">⌄</span></div>
+    <nav aria-label="Hovedmeny">
+      <a class="nav-link active" href="#overview" data-view="overview"><span>▦</span>Oversikt</a>
+      <a class="nav-link" href="#servers" data-view="servers"><span>▣</span>Servere <b id="serverNavCount">3</b></a>
+      <a class="nav-link" href="#vps" data-view="vps"><span>◈</span>Vedøy VPS</a>
+      <a class="nav-link" href="#access" data-view="access"><span>♙</span>Tilganger</a>
+      <a class="nav-link" href="#audit" data-view="audit"><span>◷</span>Revisjonslogg</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="security-note"><span>✓</span><div><strong>Shield aktiv</strong><small>EU-datalagring · RLS</small></div></div>
+      <button class="profile"><span class="avatar">LV</span><span>Leander Vedøy<small>Administrator</small></span><span>···</span></button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar"><div><p class="eyebrow" id="breadcrumb">INFRASTRUKTUR / OVERSIKT</p><h1 id="pageTitle">God morgen, Leander.</h1></div><div class="top-actions"><button class="icon-btn" aria-label="Varsler">♧<i></i></button><button class="button primary" id="newServer">+ Legg til server</button></div></header>
+
+    <section class="view active" id="overview">
+      <div class="status-strip"><span class="pulse"></span><span><strong>Alle systemer operative</strong> · Sist synkronisert nå</span><a href="#audit" data-view="audit">Se systemstatus →</a></div>
+      <div class="metric-grid">
+        <article class="metric"><span class="metric-icon blue">▣</span><div><p>AKTIVE SERVERE</p><strong id="activeServers">3</strong><small><em>+1</em> siste 30 dager</small></div></article>
+        <article class="metric"><span class="metric-icon violet">◈</span><div><p>VPS-ABONNEMENTER</p><strong>2</strong><small>Fra <b>199 kr/mnd</b></small></div></article>
+        <article class="metric"><span class="metric-icon mint">♙</span><div><p>BRUKERE MED TILGANG</p><strong>4</strong><small>Alle har MFA aktivert</small></div></article>
+        <article class="metric"><span class="metric-icon amber">◷</span><div><p>SSL-UTLØP</p><strong>47 <small>dager</small></strong><small>api.vedoystudio.no</small></div></article>
+      </div>
+      <div class="section-head"><div><h2>Servere</h2><p>Din infrastruktur på ett sted.</p></div><a href="#servers" data-view="servers">Se alle servere →</a></div>
+      <div class="server-grid" id="serverCards"></div>
+      <div class="overview-lower">
+        <section class="panel activity"><div class="panel-title"><div><h2>Siste aktivitet</h2><p>Infrastrukturhendelser</p></div><a href="#audit" data-view="audit">Full logg</a></div><div id="activityList"></div></section>
+        <section class="panel safety"><div class="shield">✦</div><h2>Din infrastruktur er beskyttet.</h2><p>Alle servertilganger er kryptert, MFA-beskyttet og dokumentert i en uforanderlig revisjonslogg.</p><div class="safety-points"><span>✓ EU-datalagring</span><span>✓ ISO 27001-prinsipper</span><span>✓ Daglig sikkerhetskopi</span></div></section>
+      </div>
+    </section>
+
+    <section class="view" id="servers"><div class="section-head"><div><h2>Serverinventar</h2><p>Egneeide servere og administrerte VPS-er.</p></div><button class="button primary" id="newServer2">+ Legg til server</button></div><div class="toolbar"><label>⌕ <input id="serverSearch" placeholder="Søk etter navn, IP eller region" /></label><button class="filter-btn">Alle typer⌄</button><button class="filter-btn">Alle statuser⌄</button></div><div class="table-wrap"><table><thead><tr><th>SERVER</th><th>TYPE</th><th>REGION</th><th>IP-ADRESSE</th><th>SIST OPPDATERT</th><th>STATUS</th><th></th></tr></thead><tbody id="serverTable"></tbody></table></div></section>
+    <section class="view" id="vps"><div class="section-head"><div><h2>Vedøy VPS</h2><p>Skalerbar infrastruktur med norsk support.</p></div><button class="button primary" id="choosePlan">+ Bestill VPS</button></div><div class="plan-grid" id="planGrid"></div><section class="panel provision"><h2>Aktive instanser</h2><div id="instanceList"></div></section></section>
+    <section class="view" id="access"><div class="section-head"><div><h2>Tilgangsstyring</h2><p>Roller og MFA-krav for serverinfrastrukturen.</p></div><button class="button primary" id="grantAccess">+ Gi tilgang</button></div><div class="table-wrap"><table><thead><tr><th>BRUKER</th><th>SERVER</th><th>ROLLE</th><th>MFA</th><th>GITT AV</th><th></th></tr></thead><tbody id="accessTable"></tbody></table></div><p class="policy-callout">✦ Tilganger følger workspace-isolasjon (RLS) og kan trekkes tilbake umiddelbart ved offboarding.</p></section>
+    <section class="view" id="audit"><div class="section-head"><div><h2>Revisjonslogg</h2><p>Uforanderlig, hash-kjedet aktivitetslogg.</p></div><button class="button subtle">⇩ Eksporter logg</button></div><div class="audit-note">✓ <span><strong>Append-only verifisert.</strong> Poster i denne loggen kan ikke endres eller slettes.</span></div><div class="table-wrap"><table><thead><tr><th>TIDSPUNKT</th><th>BRUKER</th><th>SERVER</th><th>HENDELSE</th><th>KLIENT-IP</th><th>INTEGRITET</th></tr></thead><tbody id="auditTable"></tbody></table></div></section>
+  </main>
+
+  <dialog id="serverDialog"><form method="dialog" id="serverForm"><button class="close" value="cancel">×</button><p class="eyebrow">SERVERINVENTAR</p><h2>Legg til server</h2><p class="dialog-copy">Serveren krypteres og isoleres til dette workspacet.</p><label>Visningsnavn<input required name="name" placeholder="f.eks. Produksjonsserver" /></label><label>Vertnavn<input required name="hostname" placeholder="server.vedoystudio.no" /></label><div class="form-row"><label>IP-adresse<input required name="ip" placeholder="185.123.45.67" /></label><label>Type<select name="type"><option value="Egen server">Egen server</option><option value="Vedøy VPS">Vedøy VPS</option></select></label></div><label>Region<select name="region"><option>NO-OSL</option><option>EU-HEL</option><option>EU-FRA</option></select></label><button class="button primary wide" value="default">Legg til kryptert server</button></form></dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
